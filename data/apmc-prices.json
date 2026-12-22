@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "kind": "apmc",
+  "description": "Latest verified APMC wholesale prices per product, variety and market, converted from Rs/quintal to Rs/kg. Written only by scripts/update-prices.mjs from the data.gov.in Agmarknet API. A record is replaced only by a newer report for the same product, variety and market, so a failed or partial update keeps the previous verified price and its original date.",
+  "source": {
+    "name": "Agmarknet via data.gov.in (Current Daily Price of Various Commodities from Various Markets)",
+    "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+    "licence": "Government Open Data License - India"
+  },
+  "lastSuccessfulUpdate": null,
+  "records": []
+}

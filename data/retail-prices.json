@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "kind": "retail",
+  "description": "Bengaluru retail reference prices, entered by hand. These are estimates, not prices guaranteed at any Horamavu shop. No retail source with permitted automated access has been found, so nothing updates this file automatically. Add one record per product, variety, unit and date; never edit an old record's price, add a new dated record instead. unit is kg, piece, dozen or bunch. variety is null when the source does not state one. Check the file with: node scripts/validate-data.mjs",
+  "example": {
+    "productId": "VEG001",
+    "variety": null,
+    "price": 40,
+    "unit": "kg",
+    "location": "Bengaluru",
+    "source": "Name of the website, newspaper or shop you read the price from",
+    "priceDate": "YYYY-MM-DD"
+  },
+  "records": []
+}

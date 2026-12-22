@@ -1,0 +1,61 @@
+# Daily APMC wholesale price import from the data.gov.in Agmarknet API.
+# One-time setup: get a free API key at https://data.gov.in (sign in -> My Account -> API key),
+# then add it as the repository secret DATA_GOV_IN_API_KEY (Settings -> Secrets and variables -> Actions).
+# Without the secret the job only prints a notice; it never writes placeholder prices.
+name: Update APMC prices
+
+on:
+  schedule:
+    # 13:30 UTC = 19:00 IST, after most markets have reported the day's arrivals.
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the API key is configured
+        id: key
+        env:
+          KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::notice::DATA_GOV_IN_API_KEY is not set, so no prices were fetched. See README > Daily APMC prices."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fetch, validate and merge prices
+        if: steps.key.outputs.present == 'true'
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: node scripts/update-prices.mjs
+      - name: Validate all data files
+        if: steps.key.outputs.present == 'true'
+        run: node scripts/validate-data.mjs
+      - name: Unit tests
+        if: steps.key.outputs.present == 'true'
+        run: node --test "tests/*.test.mjs"
+      - name: Commit updated prices
+        if: steps.key.outputs.present == 'true'
+        run: |
+          if git diff --quiet -- data/; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/apmc-prices.json data/price-history.json
+          git commit -m "Update APMC prices $(date -u +%Y-%m-%d)"
+          git push

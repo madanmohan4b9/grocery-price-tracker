@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 2,
+  "description": "Master product catalog. Add products here (or as custom products in the app). Never reuse or renumber an id: purchases refer to products by id. localName is null until a Kannada name has been verified.",
+  "categories": [
+    "vegetable",
+    "fruit",
+    "other"
+  ],
+  "units": [
+    "kg",
+    "piece",
+    "dozen",
+    "bunch"
+  ],
+  "products": [
+    {
+      "id": "VEG001",
+      "name": "Tomato",
+      "category": "vegetable",
+      "emoji": "🍅",
+      "aliases": [
+        "Tamatar"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local",
+        "Hybrid"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG002",
+      "name": "Onion",
+      "category": "vegetable",
+      "emoji": "🧅",
+      "aliases": [
+        "Pyaz",
+        "Onion Big",
+        "Onion Small"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG003",
+      "name": "Potato",
+      "category": "vegetable",
+      "emoji": "🥔",
+      "aliases": [
+        "Aloo",
+        "Alu"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG004",
+      "name": "Carrot",
+      "category": "vegetable",
+      "emoji": "🥕",
+      "aliases": [
+        "Gajar"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local",
+        "Ooty"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG005",
+      "name": "Beans",
+      "category": "vegetable",
+      "emoji": "🫛",
+      "aliases": [
+        "French Beans",
+        "Green Beans"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG006",
+      "name": "Brinjal",
+      "category": "vegetable",
+      "emoji": "🍆",
+      "aliases": [
+        "Eggplant",
+        "Aubergine",
+        "Baingan"
+      ],
+      "localName": null,
+      "varieties": [
+        "Round",
+        "Long",
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG007",
+      "name": "Cabbage",
+      "category": "vegetable",
+      "emoji": "🥬",
+      "aliases": [
+        "Patta Gobhi",
+        "Band Gobhi"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG008",
+      "name": "Cauliflower",
+      "category": "vegetable",
+      "emoji": "🥦",
+      "aliases": [
+        "Phool Gobhi",
+        "Gobhi"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "piece",
+      "active": true
+    },
+    {
+      "id": "VEG009",
+      "name": "Capsicum",
+      "category": "vegetable",
+      "emoji": "🫑",
+      "aliases": [
+        "Shimla Mirch",
+        "Bell Pepper"
+      ],
+      "localName": null,
+      "varieties": [
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG010",
+      "name": "Cucumber",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Kheera",
+        "Cucumbar(Kheera)",
+        "Cucumbar"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG011",
+      "name": "Ladies Finger",
+      "category": "vegetable",
+      "emoji": "🌱",
+      "aliases": [
+        "Okra",
+        "Bhindi",
+        "Bhindi(Ladies Finger)",
+        "Lady Finger"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG012",
+      "name": "Bitter Gourd",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Karela",
+        "Bitter gourd"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG013",
+      "name": "Bottle Gourd",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Lauki",
+        "Doodhi",
+        "Bottle gourd"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG014",
+      "name": "Ridge Gourd",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Turai",
+        "Tori",
+        "Ridgeguard(Tori)",
+        "Ridgeguard"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG015",
+      "name": "Snake Gourd",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Chichinda",
+        "Snakeguard",
+        "Snake gourd"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG016",
+      "name": "Drumstick",
+      "category": "vegetable",
+      "emoji": "🌿",
+      "aliases": [
+        "Moringa",
+        "Sahjan"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG017",
+      "name": "Beetroot",
+      "category": "vegetable",
+      "emoji": "🟣",
+      "aliases": [
+        "Chukandar",
+        "Beet"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG018",
+      "name": "Radish",
+      "category": "vegetable",
+      "emoji": "🥕",
+      "aliases": [
+        "Mooli",
+        "Raddish"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG019",
+      "name": "Green Chilli",
+      "category": "vegetable",
+      "emoji": "🌶️",
+      "aliases": [
+        "Hari Mirch",
+        "Green Chili",
+        "Chilli",
+        "Chili"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG020",
+      "name": "Ginger",
+      "category": "vegetable",
+      "emoji": "🫚",
+      "aliases": [
+        "Adrak",
+        "Ginger(Green)",
+        "Green Ginger"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG021",
+      "name": "Garlic",
+      "category": "vegetable",
+      "emoji": "🧄",
+      "aliases": [
+        "Lahsun"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG022",
+      "name": "Coriander",
+      "category": "vegetable",
+      "emoji": "🌿",
+      "aliases": [
+        "Dhaniya",
+        "Coriander Leaves",
+        "Coriander(Leaves)",
+        "Cilantro"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "bunch",
+      "active": true
+    },
+    {
+      "id": "VEG023",
+      "name": "Mint",
+      "category": "vegetable",
+      "emoji": "🌿",
+      "aliases": [
+        "Pudina",
+        "Mint(Pudina)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "bunch",
+      "active": true
+    },
+    {
+      "id": "VEG024",
+      "name": "Spinach",
+      "category": "vegetable",
+      "emoji": "🥬",
+      "aliases": [
+        "Palak"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "bunch",
+      "active": true
+    },
+    {
+      "id": "VEG025",
+      "name": "Green Peas",
+      "category": "vegetable",
+      "emoji": "🫛",
+      "aliases": [
+        "Matar",
+        "Peas",
+        "Peas Wet",
+        "Peas(Green)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG026",
+      "name": "Sweet Potato",
+      "category": "vegetable",
+      "emoji": "🍠",
+      "aliases": [
+        "Shakarkandi"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG027",
+      "name": "Pumpkin",
+      "category": "vegetable",
+      "emoji": "🎃",
+      "aliases": [
+        "Kaddu"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG028",
+      "name": "Ash Gourd",
+      "category": "vegetable",
+      "emoji": "🥒",
+      "aliases": [
+        "Ashgourd",
+        "Winter Melon",
+        "Petha"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG029",
+      "name": "Corn",
+      "category": "vegetable",
+      "emoji": "🌽",
+      "aliases": [
+        "Maize",
+        "Sweet Corn",
+        "Bhutta"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "piece",
+      "active": true
+    },
+    {
+      "id": "VEG030",
+      "name": "Cowpea",
+      "category": "vegetable",
+      "emoji": "🫛",
+      "aliases": [
+        "Cowpea(Veg)",
+        "Lobia"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG031",
+      "name": "Mushroom",
+      "category": "vegetable",
+      "emoji": "🍄",
+      "aliases": [
+        "Mushrooms"
+      ],
+      "localName": null,
+      "varieties": [
+        "Button"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "VEG032",
+      "name": "Other Leafy Vegetables",
+      "category": "vegetable",
+      "emoji": "🥬",
+      "aliases": [
+        "Leafy Vegetables",
+        "Leafy Vegetable",
+        "Greens"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "bunch",
+      "active": true
+    },
+    {
+      "id": "FRU001",
+      "name": "Apple",
+      "category": "fruit",
+      "emoji": "🍎",
+      "aliases": [
+        "Seb"
+      ],
+      "localName": null,
+      "varieties": [
+        "Shimla",
+        "Kashmir",
+        "Washington",
+        "Royal Gala",
+        "Green"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU002",
+      "name": "Banana",
+      "category": "fruit",
+      "emoji": "🍌",
+      "aliases": [
+        "Kela"
+      ],
+      "localName": null,
+      "varieties": [
+        "Yelakki",
+        "Robusta",
+        "Pachbale",
+        "Nendran"
+      ],
+      "defaultUnit": "dozen",
+      "active": true
+    },
+    {
+      "id": "FRU003",
+      "name": "Orange",
+      "category": "fruit",
+      "emoji": "🍊",
+      "aliases": [
+        "Santra",
+        "Orange Imported"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local",
+        "Imported"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU004",
+      "name": "Grapes",
+      "category": "fruit",
+      "emoji": "🍇",
+      "aliases": [
+        "Angoor",
+        "Indian Grapes"
+      ],
+      "localName": null,
+      "varieties": [
+        "Green",
+        "Black",
+        "Bangalore Blue"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU005",
+      "name": "Pomegranate",
+      "category": "fruit",
+      "emoji": "🔴",
+      "aliases": [
+        "Anar"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU006",
+      "name": "Papaya",
+      "category": "fruit",
+      "emoji": "🥭",
+      "aliases": [
+        "Papita"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU007",
+      "name": "Watermelon",
+      "category": "fruit",
+      "emoji": "🍉",
+      "aliases": [
+        "Tarbooz",
+        "Water Melon"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU008",
+      "name": "Muskmelon",
+      "category": "fruit",
+      "emoji": "🍈",
+      "aliases": [
+        "Kharbuja",
+        "Cantaloupe",
+        "Musk Melon",
+        "Karbuja(Musk Melon)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU009",
+      "name": "Guava",
+      "category": "fruit",
+      "emoji": "🍐",
+      "aliases": [
+        "Amrood",
+        "Peru"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU010",
+      "name": "Sapota",
+      "category": "fruit",
+      "emoji": "🟤",
+      "aliases": [
+        "Chikoo",
+        "Chiku",
+        "Chikoos(Sapota)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU011",
+      "name": "Pineapple",
+      "category": "fruit",
+      "emoji": "🍍",
+      "aliases": [
+        "Ananas"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "piece",
+      "active": true
+    },
+    {
+      "id": "FRU012",
+      "name": "Sweet Lime",
+      "category": "fruit",
+      "emoji": "🍋",
+      "aliases": [
+        "Mosambi",
+        "Mousambi",
+        "Mousambi(Sweet Lime)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU013",
+      "name": "Mango",
+      "category": "fruit",
+      "emoji": "🥭",
+      "aliases": [
+        "Aam"
+      ],
+      "localName": null,
+      "varieties": [
+        "Alphonso",
+        "Badami",
+        "Totapuri",
+        "Banganapalli",
+        "Mallika",
+        "Raspuri",
+        "Neelam"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU014",
+      "name": "Custard Apple",
+      "category": "fruit",
+      "emoji": "🍏",
+      "aliases": [
+        "Sitaphal",
+        "Custardapple",
+        "Sharifa",
+        "Custard Apple (Sharifa)"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU015",
+      "name": "Apricot",
+      "category": "fruit",
+      "emoji": "🟠",
+      "aliases": [
+        "Khubani"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU016",
+      "name": "Avocado",
+      "category": "fruit",
+      "emoji": "🥑",
+      "aliases": [
+        "Butter Fruit",
+        "Butterfruit"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU017",
+      "name": "Coconut",
+      "category": "fruit",
+      "emoji": "🥥",
+      "aliases": [
+        "Raw Coconut",
+        "Coconuts",
+        "Nariyal"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "piece",
+      "active": true
+    },
+    {
+      "id": "FRU018",
+      "name": "Gooseberry",
+      "category": "fruit",
+      "emoji": "🟢",
+      "aliases": [
+        "Amla"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU019",
+      "name": "Jackfruit",
+      "category": "fruit",
+      "emoji": "🍈",
+      "aliases": [
+        "Jack Fruit",
+        "Kathal"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU020",
+      "name": "Lemon",
+      "category": "fruit",
+      "emoji": "🍋",
+      "aliases": [
+        "Lime",
+        "Lime(Lemon)",
+        "Nimbu"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "piece",
+      "active": true
+    },
+    {
+      "id": "FRU021",
+      "name": "Lychee",
+      "category": "fruit",
+      "emoji": "🍒",
+      "aliases": [
+        "Litchi"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU022",
+      "name": "Pear",
+      "category": "fruit",
+      "emoji": "🍐",
+      "aliases": [
+        "Pears",
+        "Nashpati"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "FRU023",
+      "name": "Sugarcane",
+      "category": "fruit",
+      "emoji": "🎋",
+      "aliases": [
+        "Sugar Cane",
+        "Ganna"
+      ],
+      "localName": null,
+      "varieties": [
+        "Local"
+      ],
+      "defaultUnit": "kg",
+      "active": true
+    },
+    {
+      "id": "OTH001",
+      "name": "Egg",
+      "category": "other",
+      "emoji": "🥚",
+      "aliases": [
+        "Eggs",
+        "Chicken Egg",
+        "Hen Egg",
+        "Anda"
+      ],
+      "localName": null,
+      "varieties": [
+        "White",
+        "Brown"
+      ],
+      "defaultUnit": "dozen",
+      "active": true
+    }
+  ]
+}

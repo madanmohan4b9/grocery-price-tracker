@@ -1,0 +1,63 @@
+# Checks the app and its data, then publishes it to GitHub Pages.
+# Nothing is published if a check fails, so a bad data file never reaches the live site.
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions".
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Pushes made by the price-update workflow do not trigger "push", so redeploy after it.
+  workflow_run:
+    workflows: ["Update APMC prices"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate data files
+        run: node scripts/validate-data.mjs
+      - name: Unit tests
+        run: node --test "tests/*.test.mjs"
+      - name: Browser smoke test (served under the Pages sub-path)
+        run: node tests/e2e/smoke.mjs
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the site files (no tests, scripts or workflows)
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js css js data icons _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

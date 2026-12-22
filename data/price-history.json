@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 2,
+  "kind": "apmc-history",
+  "description": "Every verified APMC record ever imported, appended by scripts/update-prices.mjs and never overwritten. Prices are Rs/kg. Each row follows the columns list.",
+  "columns": ["priceDate", "productId", "variety", "market", "minPrice", "maxPrice", "modalPrice", "commodity"],
+  "rows": []
+}

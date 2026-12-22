@@ -1,0 +1,8 @@
+# Personal data must never be published. Backups and exports stay on your devices.
+grocery-backup-*.json
+grocery-purchases-*.csv
+grocery-unreadable-*.txt
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db
