@@ -7,7 +7,27 @@
     "url": "https://e2necc.com/home/eggprice",
     "note": "Suggested wholesale reference, not mandatory."
   },
-  "lastSuccessfulUpdate": null,
-  "lastRun": null,
-  "records": []
+  "lastSuccessfulUpdate": "2026-12-29T18:27:25.179Z",
+  "lastRun": {
+    "fetched": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "priceDate": "2026-12-29",
+    "originalPrice": 665,
+    "perDozen": 79.8
+  },
+  "records": [
+    {
+      "productId": "OTH001",
+      "variety": null,
+      "unit": "dozen",
+      "price": 79.8,
+      "originalUnit": "Rs/100 eggs",
+      "originalPrice": 665,
+      "market": "Bengaluru (CC)",
+      "commodity": "Egg",
+      "priceDate": "2026-12-29",
+      "source": "NECC official suggested Egg wholesale reference"
+    }
+  ]
 }
