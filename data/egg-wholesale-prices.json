@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "kind": "egg-wholesale",
+  "description": "Latest official NECC suggested Bengaluru (CC) Egg wholesale reference, converted from Rs/100 eggs to Rs/dozen. Written only by scripts/update-egg-prices.mjs.",
+  "source": {
+    "name": "NECC official suggested Egg prices",
+    "url": "https://e2necc.com/home/eggprice",
+    "note": "Suggested wholesale reference, not mandatory."
+  },
+  "lastSuccessfulUpdate": null,
+  "lastRun": null,
+  "records": []
+}

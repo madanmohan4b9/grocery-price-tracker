@@ -44,6 +44,21 @@ export function apmcRecords(file, options = {}) {
   }), options);
 }
 
+/** Official NECC Egg wholesale reference file -> reference records. */
+export function eggWholesaleRecords(file, options = {}) {
+  return collect(file?.records, (r) => ({
+    kind: 'egg-wholesale',
+    productId: r.productId,
+    variety: r.variety ?? null,
+    unit: r.unit,
+    price: r.price,
+    market: r.market ?? null,
+    commodity: r.commodity ?? 'Egg',
+    priceDate: r.priceDate,
+    source: r.source ?? 'NECC official suggested Egg wholesale reference',
+  }), options);
+}
+
 /** Compact history rows -> reference records. */
 export function historyRecords(file, options = {}) {
   const cols = file?.columns ?? [];

@@ -11,7 +11,7 @@ import {
   buildCatalog, searchProducts, validateCustomProduct, validateCatalogData, CATEGORY_LABELS, CATEGORIES, PRODUCT_UNITS,
 } from './products.js';
 import { comparePurchase, freshness, INDICATOR_TEXT, referenceBase } from './comparison.js';
-import { apmcRecords, historyRecords, retailRecords, mergeRecords, latestRecords } from './market.js';
+import { apmcRecords, historyRecords, retailRecords, eggWholesaleRecords, mergeRecords, latestRecords } from './market.js';
 import {
   loadState, saveState, createBackup, parseBackup, restoreBackup, purchasesToCsv, clearAllData, unreadableCopies,
   validateManualRetail, STORAGE_KEY,
@@ -33,8 +33,8 @@ const ctx = {
   readOnly: false,
   unreadableKey: null,
   notices: [],
-  market: { apmcFile: null, retailFile: null, historyFile: null, errors: [] },
-  refs: { apmc: [], retail: [] },
+  market: { apmcFile: null, retailFile: null, historyFile: null, eggFile: null, errors: [] },
+  refs: { apmc: [], retail: [], eggWholesale: [] },
   historyFilters: { text: '', productId: '', category: '', shop: '', from: '', to: '' },
   historyLimit: 50,
   granularity: 'day',
@@ -51,6 +51,7 @@ const compareOptions = () => ({
 });
 const compareRetail = (p) => comparePurchase(p, ctx.refs.retail, compareOptions());
 const compareApmc = (p) => comparePurchase(p, ctx.refs.apmc, compareOptions());
+const compareEggWholesale = (p) => comparePurchase(p, ctx.refs.eggWholesale, compareOptions());
 
 // ---------- Startup ----------
 
@@ -103,10 +104,11 @@ async function loadMarket() {
       return null;
     }
   };
-  const [apmcFile, retailFile, historyFile] = await Promise.all([
+  const [apmcFile, retailFile, historyFile, eggFile] = await Promise.all([
     settle('data/apmc-prices.json'), settle('data/retail-prices.json'), settle('data/price-history.json'),
+    settle('data/egg-wholesale-prices.json'),
   ]);
-  ctx.market = { apmcFile, retailFile, historyFile, errors };
+  ctx.market = { apmcFile, retailFile, historyFile, eggFile, errors };
   rebuildReferences();
 }
 
@@ -121,6 +123,7 @@ function rebuildReferences() {
     retailRecords(ctx.market.retailFile?.records, opts, 'file'),
     retailRecords(ctx.state.manualRetail, opts, 'manual'),
   );
+  ctx.refs.eggWholesale = eggWholesaleRecords(ctx.market.eggFile, opts);
 }
 
 function registerServiceWorker() {
@@ -236,12 +239,17 @@ function staleBadge(priceDate, base = today()) {
 
 /** One line describing a comparison result; never shows ₹0 for missing data. */
 function comparisonHtml(c, kind) {
-  const name = kind === 'retail' ? 'Retail reference' : 'APMC wholesale';
+  const name = kind === 'retail' ? 'Retail reference' : kind === 'egg' ? 'Egg wholesale reference' : 'APMC wholesale';
   if (!c || c.status !== 'ok') {
     return `<p class="cmp unavailable"><strong>${name}:</strong> Comparison unavailable. ${e(c?.reason ?? '')}</p>`;
   }
   const ref = c.reference;
-  const where = kind === 'apmc' ? `${ref.market ?? 'Bengaluru'}` : `${ref.source}`;
+  const where = kind === 'apmc' || kind === 'egg' ? `${ref.market ?? 'Bengaluru'}` : `${ref.source}`;
+  const eggDozen = kind === 'egg' && c.unit === 'piece';
+  const displayReferencePrice = eggDozen ? c.referencePrice * 12 : c.referencePrice;
+  const displayPurchasePrice = eggDozen ? c.purchasePrice * 12 : c.purchasePrice;
+  const displayDifference = eggDozen ? c.difference * 12 : c.difference;
+  const displayUnit = eggDozen ? 'dozen' : c.unit;
   const staleNote = c.stale
     ? `<span class="badge warn">⚠ Reference is from ${e(formatDate(ref.priceDate))}, ${Math.abs(c.gapDays)} days ${c.gapDays > 0 ? 'before' : 'after'} the purchase</span>`
     : '';
@@ -250,11 +258,12 @@ function comparisonHtml(c, kind) {
   const head = kind === 'retail'
     ? `<span class="indicator ${c.indicator}">${INDICATOR_TEXT[c.indicator].icon} ${INDICATOR_TEXT[c.indicator].label}</span>`
     : `<strong>${name}</strong>`;
-  const diffWord = c.difference >= 0 ? 'more' : 'less';
+  const diffWord = displayDifference >= 0 ? 'more' : 'less';
   return `<div class="cmp ${kind}">${head}
-    <p>${kind === 'retail' ? `${name} ` : ''}${formatMoney(c.referencePrice)}/${c.unit} (${e(where)}${varietyText}, ${e(formatDate(ref.priceDate))}).
-    You paid ${formatMoney(c.purchasePrice)}/${c.unit}: ${formatMoney(Math.abs(c.difference))}/${c.unit} ${diffWord} (${formatPercent(c.percent)}), ${formatSignedMoney(c.totalDifference)} on this purchase.</p>
+    <p>${kind === 'retail' ? `${name} ` : ''}${formatMoney(displayReferencePrice)}/${displayUnit} (${e(where)}${varietyText}, ${e(formatDate(ref.priceDate))}).
+    You paid ${formatMoney(displayPurchasePrice)}/${displayUnit}: ${formatMoney(Math.abs(displayDifference))}/${displayUnit} ${diffWord} (${formatPercent(c.percent)}), ${formatSignedMoney(c.totalDifference)} on this purchase.</p>
     ${kind === 'apmc' ? '<small class="note">Wholesale prices are a reference only, not a fair retail price.</small>' : ''}
+    ${kind === 'egg' ? '<small class="note">NECC suggested wholesale reference; not mandatory and not a fair retail price.</small>' : ''}
     ${staleNote}${notes}</div>`;
 }
 
@@ -376,25 +385,28 @@ function shopComparisonHtml(groups) {
 
 /** Latest APMC and retail lines for a product, or "Unavailable". */
 function latestPricesHtml(productId, kind) {
-  const records = latestRecords(ctx.refs[kind].filter((r) => r.productId === productId))
+  const refKey = kind === 'egg' ? 'eggWholesale' : kind;
+  const records = latestRecords(ctx.refs[refKey].filter((r) => r.productId === productId))
     .sort((a, b) => b.priceDate.localeCompare(a.priceDate));
   if (!records.length) return '<span class="muted">Unavailable</span>';
   return records.slice(0, 3).map((r) => {
     const base = referenceBase(r);
     const range = kind === 'apmc' && r.minPrice != null ? `<small>${formatMoney(r.minPrice)}–${formatMoney(r.maxPrice)}</small>` : '';
-    const where = kind === 'apmc' ? r.market : r.source;
-    return `<div class="price-line"><strong>${formatMoney(base.price)}/${base.base}</strong>${r.unit === 'dozen' ? ' <small>(per dozen ÷ 12)</small>' : ''} ${range}
+    const where = kind === 'apmc' || kind === 'egg' ? r.market : r.source;
+    const displayPrice = r.unit === 'dozen' ? r.price : base.price;
+    const displayUnit = r.unit === 'dozen' ? 'dozen' : base.base;
+    return `<div class="price-line"><strong>${formatMoney(displayPrice)}/${displayUnit}</strong>${r.unit === 'dozen' ? ' <small>(per dozen)</small>' : ''} ${range}
       <small>${r.variety ? `${e(r.variety)} · ` : ''}${e(where ?? '')} · ${e(formatDate(r.priceDate))}</small>${staleBadge(r.priceDate)}</div>`;
   }).join('') + (records.length > 3 ? `<small>+${records.length - 3} more</small>` : '');
 }
 
 function marketSummaryHtml(priorityIds) {
-  const withData = new Set([...ctx.refs.apmc, ...ctx.refs.retail].map((r) => r.productId));
+  const withData = new Set([...ctx.refs.apmc, ...ctx.refs.retail, ...ctx.refs.eggWholesale].map((r) => r.productId));
   const ids = [...new Set([...ctx.state.favorites, ...priorityIds, ...withData])].filter((id) => product(id)).slice(0, 8);
   const body = !withData.size
     ? `<p class="empty">No verified market prices are available yet. APMC prices appear once the daily update is set up (see README), and you can add Bengaluru retail reference prices yourself in <a href="#market">Market Prices</a>.</p>`
-    : `<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>APMC wholesale</th><th>Retail reference</th></tr></thead><tbody>
-      ${ids.map((id) => `<tr><td>${e(product(id).emoji)} ${e(productLabel(id))}</td><td>${latestPricesHtml(id, 'apmc')}</td><td>${latestPricesHtml(id, 'retail')}</td></tr>`).join('')}
+    : `<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>APMC wholesale</th><th>Egg wholesale reference</th><th>Retail reference</th></tr></thead><tbody>
+      ${ids.map((id) => `<tr><td>${e(product(id).emoji)} ${e(productLabel(id))}</td><td>${latestPricesHtml(id, 'apmc')}</td><td>${latestPricesHtml(id, 'egg')}</td><td>${latestPricesHtml(id, 'retail')}</td></tr>`).join('')}
       </tbody></table></div>`;
   return `<section class="panel"><div class="panel-head"><h2>Market prices</h2><a href="#market">All prices</a></div>${body}</section>`;
 }
@@ -496,9 +508,10 @@ function renderAdd(params) {
       refs.innerHTML = `<h2>Market prices for ${e(prod.name)}</h2>
         <div class="ref-grid">
           <div><h3>APMC wholesale</h3>${latestPricesHtml(prod.id, 'apmc')}</div>
+          <div><h3>Egg wholesale reference</h3>${latestPricesHtml(prod.id, 'egg')}</div>
           <div><h3>Bengaluru retail reference</h3>${latestPricesHtml(prod.id, 'retail')}</div>
         </div>
-        <small class="note">Wholesale is a reference only, not a fair retail price. Retail references are Bengaluru estimates, not prices at a particular shop.</small>`;
+        <small class="note">Wholesale is a reference only, not a fair retail price. Egg wholesale is NECC suggested, not mandatory. Retail references are Bengaluru estimates, not prices at a particular shop.</small>`;
       $('#favToggle').addEventListener('click', () => {
         const set = new Set(ctx.state.favorites);
         if (set.has(prod.id)) set.delete(prod.id); else set.add(prod.id);
@@ -584,7 +597,8 @@ function renderAdd(params) {
     const v = result.value;
     const up = primaryUnitPrice(v);
     box.innerHTML = `<p class="unit-price">${formatMoney(up.value)}<small>/${up.unit}</small></p>
-      ${comparisonHtml(compareRetail(v), 'retail')}${comparisonHtml(compareApmc(v), 'apmc')}`;
+      ${comparisonHtml(compareRetail(v), 'retail')}${comparisonHtml(compareApmc(v), 'apmc')}
+      ${v.productId === 'OTH001' ? comparisonHtml(compareEggWholesale(v), 'egg') : ''}`;
   };
 
   $('#productSearch').addEventListener('input', showResults);
@@ -658,6 +672,7 @@ function renderAdd(params) {
 function renderMarket() {
   const apmcFile = ctx.market.apmcFile;
   const retailFile = ctx.market.retailFile;
+  const eggFile = ctx.market.eggFile;
   const lastApmc = apmcFile?.lastSuccessfulUpdate;
   const latestApmcDate = ctx.refs.apmc.reduce((m, r) => (r.priceDate > m ? r.priceDate : m), '');
   const f = { text: '', category: '' };
@@ -671,6 +686,9 @@ function renderMarket() {
       <div><h2>Bengaluru retail reference</h2>
         <p>${ctx.refs.retail.length ? `${(retailFile?.records ?? []).length} published and ${ctx.state.manualRetail.length} of your own reference prices.` : 'No retail reference prices yet. Add them below as you see them.'}</p>
         <small>Estimates for Bengaluru, not prices guaranteed at Horamavu shops. No retail source allows automatic collection, so these are entered by hand.</small></div>
+      <div><h2>Egg wholesale reference</h2>
+        <p>${ctx.refs.eggWholesale.length ? `Latest NECC suggested Egg rate dated ${e(formatDate(ctx.refs.eggWholesale[0].priceDate))}.` : 'No verified NECC Egg wholesale reference yet.'}</p>
+        <small>Source: <a href="${e(eggFile?.source?.url ?? 'https://e2necc.com/home/eggprice')}" target="_blank" rel="noopener">${e(eggFile?.source?.name ?? 'NECC official suggested Egg prices')}</a>. Official NECC rates are per 100 eggs and shown here per dozen (÷ 100 × 12). Suggested, not mandatory.</small></div>
       ${ctx.market.errors.length ? `<p class="banner danger">Some market files could not be loaded: ${e(ctx.market.errors.join('; '))}. Showing what is available.</p>` : ''}
     </section>
     <section class="panel">
@@ -679,7 +697,7 @@ function renderMarket() {
         <label><span class="sr-only">Category</span><select id="mCategory"><option value="">All categories</option>${CATEGORIES.map((c) => `<option value="${c}">${e(CATEGORY_LABELS[c])}</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" id="mOnly"> Only with prices</label>
       </div>
-      <div class="table-wrap"><table class="table market"><thead><tr><th>Product</th><th>APMC wholesale (modal, min–max)</th><th>Retail reference</th></tr></thead><tbody id="mBody"></tbody></table></div>
+      <div class="table-wrap"><table class="table market"><thead><tr><th>Product</th><th>APMC wholesale (modal, min–max)</th><th>Egg wholesale reference</th><th>Retail reference</th></tr></thead><tbody id="mBody"></tbody></table></div>
     </section>
     <section class="panel">
       <h2>Add a Bengaluru retail reference price</h2>
@@ -703,11 +721,11 @@ function renderMarket() {
     </section>`;
 
   const renderRows = () => {
-    const ids = new Set([...ctx.refs.apmc, ...ctx.refs.retail].map((r) => r.productId));
+    const ids = new Set([...ctx.refs.apmc, ...ctx.refs.retail, ...ctx.refs.eggWholesale].map((r) => r.productId));
     let list = f.text ? searchProducts(ctx.catalog, f.text, { category: f.category }) : searchProducts(ctx.catalog, '', { category: f.category });
     if ($('#mOnly').checked) list = list.filter((p) => ids.has(p.id));
-    $('#mBody').innerHTML = list.map((p) => `<tr><td><a href="#add?product=${encodeURIComponent(p.id)}" title="Record a purchase of ${e(p.name)}">${e(p.emoji)} ${e(p.name)}</a></td><td>${latestPricesHtml(p.id, 'apmc')}</td><td>${latestPricesHtml(p.id, 'retail')}</td></tr>`).join('')
-      || '<tr><td colspan="3" class="empty">No products match.</td></tr>';
+    $('#mBody').innerHTML = list.map((p) => `<tr><td><a href="#add?product=${encodeURIComponent(p.id)}" title="Record a purchase of ${e(p.name)}">${e(p.emoji)} ${e(p.name)}</a></td><td>${latestPricesHtml(p.id, 'apmc')}</td><td>${latestPricesHtml(p.id, 'egg')}</td><td>${latestPricesHtml(p.id, 'retail')}</td></tr>`).join('')
+      || '<tr><td colspan="4" class="empty">No products match.</td></tr>';
   };
   const renderManual = () => {
     const list = [...ctx.state.manualRetail].sort((a, b) => b.priceDate.localeCompare(a.priceDate));
@@ -746,7 +764,7 @@ function renderMarket() {
     renderManual();
     renderRows();
   });
-  $('#mOnly').checked = ctx.refs.apmc.length + ctx.refs.retail.length > 0;
+  $('#mOnly').checked = ctx.refs.apmc.length + ctx.refs.retail.length + ctx.refs.eggWholesale.length > 0;
   renderRows();
   renderManual();
 }
@@ -976,6 +994,7 @@ function renderSettings() {
       <h2>About the data</h2>
       <ul class="note">
         <li>APMC wholesale prices: Agmarknet via data.gov.in, Government Open Data License - India. Reported in ₹/quintal and shown in ₹/kg. Not every product is reported every day.</li>
+        <li>Egg wholesale reference: official NECC suggested Bengaluru (CC) rate, per 100 eggs and shown per dozen. Suggested, not mandatory.</li>
         <li>Retail reference prices: estimates for Bengaluru, entered by hand. Not prices at any particular Horamavu shop.</li>
         <li>Comparisons only use the same product, the same variety and a compatible unit, within ${e(prefs.maxAgeDays)} days of the purchase.</li>
       </ul>

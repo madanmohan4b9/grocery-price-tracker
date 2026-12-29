@@ -13,7 +13,7 @@ test('all published data files are valid', async () => {
 });
 
 test('published market data contains no sample or demo prices', async () => {
-  for (const f of ['data/apmc-prices.json', 'data/retail-prices.json']) {
+  for (const f of ['data/apmc-prices.json', 'data/retail-prices.json', 'data/egg-wholesale-prices.json']) {
     const data = JSON.parse(await read(f));
     for (const r of data.records) assert.ok(!/sample|demo|fake|test/i.test(JSON.stringify(r)), `${f} has a sample-looking record`);
   }

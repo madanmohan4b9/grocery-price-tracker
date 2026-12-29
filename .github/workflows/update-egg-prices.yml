@@ -1,0 +1,39 @@
+name: Update NECC Egg prices
+
+on:
+  schedule:
+    - cron: '35 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-egg-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and validate official NECC Egg rate
+        run: node scripts/update-egg-prices.mjs
+      - name: Validate all data files
+        run: node scripts/validate-data.mjs
+      - name: Unit tests
+        run: node --test "tests/*.test.mjs"
+      - name: Commit updated Egg prices
+        run: |
+          if git diff --quiet -- data/egg-wholesale-prices.json; then
+            echo "No Egg price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/egg-wholesale-prices.json
+          git commit -m "Update NECC Egg prices $(date -u +%Y-%m-%d)"
+          git push

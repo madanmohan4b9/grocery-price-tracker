@@ -19,6 +19,7 @@ const SHELL = [
   'data/apmc-prices.json',
   'data/retail-prices.json',
   'data/price-history.json',
+  'data/egg-wholesale-prices.json',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',

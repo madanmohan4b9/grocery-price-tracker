@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { validateCatalogData } from '../js/products.js';
-import { apmcRecords, historyRecords, retailRecords } from '../js/market.js';
+import { apmcRecords, historyRecords, retailRecords, eggWholesaleRecords } from '../js/market.js';
 import { localIsoDate, addDays } from '../js/util.js';
 
 export async function validateDataDir(dataDir, { today = addDays(localIsoDate(), 1) } = {}) {
@@ -18,8 +18,8 @@ export async function validateDataDir(dataDir, { today = addDays(localIsoDate(),
       return null;
     }
   };
-  const [catalog, mappings, apmc, retail, history] = await Promise.all(
-    ['products.json', 'product-mappings.json', 'apmc-prices.json', 'retail-prices.json', 'price-history.json'].map(read),
+  const [catalog, mappings, apmc, retail, history, egg] = await Promise.all(
+    ['products.json', 'product-mappings.json', 'apmc-prices.json', 'retail-prices.json', 'price-history.json', 'egg-wholesale-prices.json'].map(read),
   );
   if (catalog) problems.push(...validateCatalogData(catalog).map((p) => `products.json: ${p}`));
   const ids = new Set((catalog?.products ?? []).map((p) => p.id));
@@ -49,6 +49,10 @@ export async function validateDataDir(dataDir, { today = addDays(localIsoDate(),
   if (history) {
     if (!Array.isArray(history.rows) || !Array.isArray(history.columns)) problems.push('price-history.json: needs columns and rows arrays');
     else check('price-history.json', (onRejected) => historyRecords(history, { today, knownProduct, onRejected }), history.rows.length);
+  }
+  if (egg) {
+    if (!Array.isArray(egg.records)) problems.push('egg-wholesale-prices.json: records must be an array');
+    else check('egg-wholesale-prices.json', (onRejected) => eggWholesaleRecords(egg, { today, knownProduct, onRejected }), egg.records.length);
   }
   return problems;
 }

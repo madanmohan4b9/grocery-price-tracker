@@ -52,10 +52,12 @@ The dashboard total is labelled "difference versus retail reference". It is not 
 | Kind | Source | How it updates |
 |---|---|---|
 | APMC wholesale | Agmarknet, through the data.gov.in API *Current Daily Price of Various Commodities from Various Markets (Mandi)*, Government Open Data License – India | Daily GitHub Action, once you add an API key (below) |
+| Egg wholesale reference | Official NECC suggested Bengaluru (CC) Egg prices at `e2necc.com`, per 100 eggs | Daily GitHub Action; converted to ₹/dozen |
 | Bengaluru retail reference | Typed in by hand: in the app (Market Prices), or in `data/retail-prices.json` | By hand. No retail source with permitted automated access was found, so nothing scrapes websites. |
 | Your purchases | You | Stored in this browser only |
 
 APMC prices are reported in ₹/quintal and converted to ₹/kg (÷ 100). Not every product is reported every day.
+NECC Egg rates are suggested wholesale references, not mandatory. The official page reports ₹/100 eggs; the app converts that to ₹/dozen (÷ 100 × 12).
 A product missing from a day's report keeps its last verified price, with its original date and a stale warning.
 The repository ships with **no prices at all** until real data arrives; there is no demo or sample data.
 
