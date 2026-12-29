@@ -4,7 +4,7 @@
   "agmarknet": {
     "query": {
       "state": "Karnataka",
-      "district": "Bangalore"
+      "district": "Bengaluru"
     },
     "priceUnit": "quintal",
     "commodities": {

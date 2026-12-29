@@ -7,7 +7,7 @@ import { normalizeApiRecords, mergeLatest, appendHistory, parseReportDate, run }
 import { ROOT } from './helpers.mjs';
 
 const mappings = JSON.parse(await readFile(path.join(ROOT, 'data/product-mappings.json'), 'utf8'));
-const api = (o = {}) => ({ state: 'Karnataka', district: 'Bangalore', market: 'Binny Mill (F&V), Bangalore', commodity: 'Tomato', variety: 'Hybrid', grade: 'FAQ', arrival_date: '22/12/2026', min_price: '2000', max_price: '3000', modal_price: '2500', ...o });
+const api = (o = {}) => ({ state: 'Karnataka', district: 'Bengaluru', market: 'Binny Mill (F&V), Bangalore', commodity: 'Tomato', variety: 'Hybrid', grade: 'FAQ', arrival_date: '22/12/2026', min_price: '2000', max_price: '3000', modal_price: '2500', ...o });
 const normalize = (raw) => normalizeApiRecords(raw, mappings, { today: '2026-12-22', fetchedAt: 'T' });
 
 test('APMC ₹2,500/quintal becomes ₹25/kg, keeping the original date, market and variety', () => {

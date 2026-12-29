@@ -84,7 +84,7 @@ returns something unexpected, the job fails and the data files are left unchange
 > (`state`, `district`, `market`, `commodity`, `variety`, `arrival_date`, `min_price`, `max_price`,
 > `modal_price`) and the filter `filters[state.keyword]` are based on the dataset's known format. If they differ,
 > the script stops with a message listing the fields it received and writes nothing. The market area is set in
-> `data/product-mappings.json` (`"district": "Bangalore"`).
+> `data/product-mappings.json` (`"district": "Bengaluru"`).
 
 ### Adding retail reference prices to the repository
 
