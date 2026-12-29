@@ -108,6 +108,12 @@ test('a failed update leaves the verified data untouched', async () => {
 
 test('a successful update writes latest prices, history and the update time', async () => {
   const dir = await tempData();
+  await writeFile(path.join(dir, 'price-history.json'), JSON.stringify({
+    schemaVersion: 2,
+    kind: 'apmc-history',
+    columns: ['priceDate', 'productId', 'variety', 'market', 'minPrice', 'maxPrice', 'modalPrice', 'commodity'],
+    rows: [],
+  }));
   const fetchImpl = async (url) => {
     assert.equal(url.searchParams.get('filters[state.keyword]'), 'Karnataka');
     return jsonResponse({ total: 3, records: [api(), api({ commodity: 'Onion', variety: 'Local', modal_price: '3000', max_price: '3500' }), api({ commodity: 'Unknownfruit' })] });
