@@ -7,7 +7,7 @@
     "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
     "licence": "Government Open Data License - India"
   },
-  "lastSuccessfulUpdate": "2026-12-29T18:01:45.596Z",
+  "lastSuccessfulUpdate": "2026-12-29T20:55:20.804Z",
   "records": [
     {
       "productId": "FRU001",
@@ -657,7 +657,7 @@
     "ignored": 2,
     "outsideArea": 25,
     "unmapped": 31,
-    "latestUpdated": 40,
-    "historyAdded": 40
+    "latestUpdated": 0,
+    "historyAdded": 0
   }
 }
