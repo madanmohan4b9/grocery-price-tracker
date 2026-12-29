@@ -17,7 +17,7 @@ export function istIsoDate(now = new Date()) {
 }
 
 export function parseBengaluruRate(html, day) {
-  const row = html.match(/<tr align="center">\s*<td align='left'>Bengaluru \(CC\)<\/td>([\s\S]*?)<\/tr>/i);
+  const row = html.match(/<tr[^>]*>\s*<td[^>]*>\s*Bengaluru\s*\(CC\)\s*<\/td>([\s\S]*?)<\/tr>/i);
   if (!row) throw new Error('Bengaluru (CC) row not found in official NECC page.');
   const values = [...row[1].matchAll(/<td[^>]*>([^<]*)<\/td>/gi)].map((m) => m[1].trim());
   const value = Number(values[day - 1]);
