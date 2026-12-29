@@ -108,6 +108,17 @@ test('a failed update leaves the verified data untouched', async () => {
 
 test('a successful update writes latest prices, history and the update time', async () => {
   const dir = await tempData();
+  await writeFile(path.join(dir, 'apmc-prices.json'), JSON.stringify({
+    schemaVersion: 2,
+    kind: 'apmc',
+    source: {
+      name: 'Agmarknet',
+      url: 'https://agmarknet.gov.in',
+      licence: 'Government Open Data License - India',
+    },
+    lastSuccessfulUpdate: null,
+    records: [],
+  }));
   await writeFile(path.join(dir, 'price-history.json'), JSON.stringify({
     schemaVersion: 2,
     kind: 'apmc-history',
