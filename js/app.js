@@ -11,6 +11,7 @@ import {
   buildCatalog, searchProducts, validateCustomProduct, validateCatalogData, CATEGORY_LABELS, CATEGORIES, PRODUCT_UNITS,
 } from './products.js';
 import { comparePurchase, freshness, INDICATOR_TEXT, referenceBase } from './comparison.js';
+import { parseBillText } from './bill.js';
 import { apmcRecords, historyRecords, retailRecords, eggWholesaleRecords, mergeRecords, latestRecords } from './market.js';
 import {
   loadState, saveState, createBackup, parseBackup, restoreBackup, purchasesToCsv, clearAllData, unreadableCopies,
@@ -422,6 +423,15 @@ function renderAdd(params) {
   const initialProduct = editing ? product(editing.productId) : product(params.get('product') ?? '');
   const p = editing ?? {};
   main.innerHTML = `<h1 tabindex="-1">${editing ? 'Edit purchase' : 'Add purchase'}</h1>
+    ${editing ? '' : `<section id="billScanner" class="panel bill-scanner">
+      <h2>Scan a bill image</h2>
+      <p class="note">Upload a photo or take a camera picture. OCR runs in your browser; the image is not uploaded. Review every row before saving.</p>
+      <input id="billImage" type="file" accept="image/*" capture="environment" hidden>
+      <div class="actions"><button class="btn primary" type="button" id="billChoose">Choose image / camera</button></div>
+      <p id="billStatus" role="status" class="note"></p>
+      <details><summary>OCR text</summary><pre id="billOcrText" class="ocr-text"></pre></details>
+      <div id="billDrafts"></div>
+    </section>`}
     <form id="purchaseForm" class="panel form" novalidate>
       <div class="field">
         <label for="productSearch">Product</label>
@@ -488,6 +498,92 @@ function renderAdd(params) {
 
   const form = $('#purchaseForm');
   let selected = null;
+
+  if (!editing) {
+    const billInput = $('#billImage');
+    const billStatus = $('#billStatus');
+    const billDrafts = $('#billDrafts');
+    let drafts = [];
+
+    const renderBillDrafts = (parsed) => {
+      billDrafts.innerHTML = `<div class="row">
+        <label class="field">Bill date<input id="billDate" type="date" max="${today()}" value="${e(parsed.date)}"></label>
+        <label class="field">Shop<input id="billShop" maxlength="60" value="${e(parsed.shop)}"></label>
+      </div>
+      <p class="note">Line total ${formatMoney(parsed.lineTotal)}${parsed.netTotal !== null ? ` · Bill net ${formatMoney(parsed.netTotal)}` : ''}${parsed.roundOff !== null ? ` · Round off ${formatSignedMoney(parsed.roundOff)}` : ''}. Round-off is not a product purchase.</p>
+      ${drafts.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>OCR item</th><th>Product</th><th>Qty</th><th>Unit</th><th>Amount</th><th></th></tr></thead><tbody>
+        ${drafts.map((d, i) => `<tr>
+          <td>${e(d.rawName)}<small>${d.confidence === 'unknown' ? 'Choose a product' : `OCR · ${e(d.productName)}`}</small></td>
+          <td><select data-bill-product="${i}"><option value="">Choose product</option>${ctx.catalog.products.filter((p) => p.active !== false).map((p) => `<option value="${e(p.id)}"${p.id === d.productId ? ' selected' : ''}>${e(p.name)}</option>`).join('')}</select></td>
+          <td><input type="number" step="any" min="0" value="${d.quantity}" data-bill-qty="${i}" aria-label="Quantity for ${e(d.rawName)}"></td>
+          <td><select data-bill-unit="${i}">${Object.keys(UNITS).map((u) => `<option${u === d.unit ? ' selected' : ''}>${u}</option>`).join('')}</select></td>
+          <td><input type="number" step="any" min="0" value="${d.amount}" data-bill-amount="${i}" aria-label="Amount for ${e(d.rawName)}"></td>
+          <td><button type="button" class="btn ghost small danger" data-bill-remove="${i}">Remove</button></td>
+        </tr>`).join('')}
+      </tbody></table></div><div class="actions"><button type="button" class="btn primary" id="billSave">Save all reviewed purchases</button></div>`
+        : '<p class="empty">No item lines were recognised. Use manual Add purchase.</p>'}`;
+      $$('[data-bill-remove]', billDrafts).forEach((b) => b.addEventListener('click', () => {
+        drafts.splice(Number(b.dataset.billRemove), 1);
+        parsed.lineTotal = drafts.reduce((sum, row) => sum + row.amount, 0);
+        renderBillDrafts(parsed);
+      }));
+      $('#billSave')?.addEventListener('click', () => {
+        const date = $('#billDate').value;
+        const shop = $('#billShop').value.trim();
+        const values = [];
+        let invalid = false;
+        drafts.forEach((d, i) => {
+          const productId = $(`[data-bill-product="${i}"]`, billDrafts).value;
+          const quantity = Number($(`[data-bill-qty="${i}"]`, billDrafts).value);
+          const unit = $(`[data-bill-unit="${i}"]`, billDrafts).value;
+          const amount = Number($(`[data-bill-amount="${i}"]`, billDrafts).value);
+          const result = validatePurchase({
+            date, productId, quantity, unit, amount, shop,
+            notes: 'Imported from bill OCR. Reviewed before saving.',
+          }, { productExists: (id) => Boolean(product(id)), today: today() });
+          if (!result.ok) { invalid = true; return; }
+          values.push(result.value);
+        });
+        if (invalid || !values.length) { billStatus.textContent = 'Review the product, quantity, unit and amount for every row.'; return; }
+        const duplicates = values.filter((v) => findDuplicate(ctx.state.purchases, v));
+        if (duplicates.length && !confirm(`${duplicates.length} row(s) look like purchases already saved. Save them again?`)) return;
+        const before = structuredClone(ctx.state);
+        ctx.state.purchases.push(...values);
+        values.forEach((v) => {
+          if (v.shop && !ctx.state.shops.some((s) => normalizeName(s) === normalizeName(v.shop))) ctx.state.shops.push(v.shop);
+          ctx.state.lastUnits[v.productId] = v.unit;
+        });
+        ctx.state.prefs.lastShop = shop;
+        if (!persist()) { ctx.state = before; return; }
+        toast(`${values.length} bill purchase(s) saved`);
+        go('#dashboard');
+      });
+    };
+
+    $('#billChoose').addEventListener('click', () => billInput.click());
+    billInput.addEventListener('change', async () => {
+      const file = billInput.files?.[0];
+      if (!file) return;
+      if (!window.Tesseract?.recognize) {
+        billStatus.textContent = 'OCR could not load. Check your connection or use manual Add purchase.';
+        return;
+      }
+      billStatus.textContent = 'Reading bill image…';
+      try {
+        const result = await window.Tesseract.recognize(file, 'eng', {
+          logger: (m) => { if (m.status === 'recognizing text') billStatus.textContent = `Reading bill… ${Math.round((m.progress ?? 0) * 100)}%`; },
+        });
+        const text = result?.data?.text ?? '';
+        $('#billOcrText').textContent = text;
+        const parsed = parseBillText(text, ctx.catalog, { today: today() });
+        drafts = parsed.lines;
+        renderBillDrafts(parsed);
+        billStatus.textContent = `${drafts.length} item line(s) recognised. Review every row before saving.`;
+      } catch (error) {
+        billStatus.textContent = `OCR failed (${error.message}). Use manual Add purchase.`;
+      }
+    });
+  }
 
   const choose = (prod, { keepUnit = false } = {}) => {
     selected = prod;

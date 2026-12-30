@@ -15,6 +15,7 @@ const SHELL = [
   'js/storage.js',
   'js/dashboard.js',
   'js/charts.js',
+  'js/bill.js',
   'data/products.json',
   'data/apmc-prices.json',
   'data/retail-prices.json',

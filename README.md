@@ -12,6 +12,8 @@ Pages: no server, no database, no account. Your purchases stay in your browser.
 - **Compare honestly:**
   - against the retail reference: 🟢 below, 🟡 near (± 5 %, configurable), 🔴 above;
   - against APMC wholesale: shown for information only, never treated as a fair retail price.
+- **Scan a bill image:** upload a photo or use the camera, OCR runs in the browser, and every recognised item
+  is reviewed and edited before multiple purchases are saved. Unknown items require manual product selection.
 - **Dashboard:** today's and this month's spending, the difference versus the retail reference, frequent
   products, latest market prices, recent purchases, spending by category, the monthly trend and a shop
   comparison.
@@ -110,6 +112,9 @@ Duplicate names and aliases are rejected in both places.
 
 - Purchases, custom products, shops, favourites and settings are stored in this browser's LocalStorage under
   `sgpt.v2`. They are never uploaded.
+- Bill images are processed on the device with Tesseract.js. The image is not uploaded. OCR language/worker
+  files are loaded from jsDelivr, so the first scan needs internet access. Thermal receipt OCR can be wrong;
+  review every product, quantity, unit and amount before saving.
 - **LocalStorage belongs to one browser on one device.** Your phone and laptop do not sync, and clearing browser
   data deletes it. Use **Settings → Export backup** regularly. To move data, import that file on the other
   device; importing the same file twice adds nothing twice.
