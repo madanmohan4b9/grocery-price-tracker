@@ -505,16 +505,61 @@ function renderAdd(params) {
     const billDrafts = $('#billDrafts');
     let drafts = [];
 
+    const prepareBillImage = async (file) => {
+      if (!window.createImageBitmap) return file;
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(4, 2600 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.filter = 'grayscale(1) contrast(1.8)';
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < image.data.length; i += 4) {
+        const gray = image.data[i] * .299 + image.data[i + 1] * .587 + image.data[i + 2] * .114;
+        const contrast = Math.max(0, Math.min(255, (gray - 128) * 1.8 + 128));
+        const value = contrast < 165 ? 0 : 255;
+        image.data[i] = image.data[i + 1] = image.data[i + 2] = value;
+        image.data[i + 3] = 255;
+      }
+      ctx.putImageData(image, 0, 0);
+      bitmap.close();
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob ?? file), 'image/png'));
+    };
+
+    const recognizeBill = async (prepared, logger) => {
+      if (window.Tesseract.createWorker) {
+        const worker = await window.Tesseract.createWorker('eng', 1, { logger });
+        await worker.setParameters({
+          tessedit_pageseg_mode: '6',
+          preserve_interword_spaces: '1',
+        });
+        const result = await worker.recognize(prepared);
+        await worker.terminate();
+        return result;
+      }
+      return window.Tesseract.recognize(prepared, 'eng', {
+        logger,
+        tessedit_pageseg_mode: '6',
+        preserve_interword_spaces: '1',
+      });
+    };
+
     const renderBillDrafts = (parsed) => {
       billDrafts.innerHTML = `<div class="row">
         <label class="field">Bill date<input id="billDate" type="date" max="${today()}" value="${e(parsed.date)}"></label>
         <label class="field">Shop<input id="billShop" maxlength="60" value="${e(parsed.shop)}"></label>
       </div>
       <p class="note">Line total ${formatMoney(parsed.lineTotal)}${parsed.netTotal !== null ? ` · Bill net ${formatMoney(parsed.netTotal)}` : ''}${parsed.roundOff !== null ? ` · Round off ${formatSignedMoney(parsed.roundOff)}` : ''}. Round-off is not a product purchase.</p>
-      ${drafts.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>OCR item</th><th>Product</th><th>Qty</th><th>Unit</th><th>Amount</th><th></th></tr></thead><tbody>
+      ${drafts.length ? `      <div class="table-wrap"><table class="table"><thead><tr><th>OCR item</th><th>Product</th><th>Variety</th><th>Qty</th><th>Unit</th><th>Amount</th><th></th></tr></thead><tbody>
         ${drafts.map((d, i) => `<tr>
-          <td>${e(d.rawName)}<small>${d.confidence === 'unknown' ? 'Choose a product' : `OCR · ${e(d.productName)}`}</small></td>
-          <td><select data-bill-product="${i}"><option value="">Choose product</option>${ctx.catalog.products.filter((p) => p.active !== false).map((p) => `<option value="${e(p.id)}"${p.id === d.productId ? ' selected' : ''}>${e(p.name)}</option>`).join('')}</select></td>
+          <td>${e(d.rawName)}<small>${d.confidence === 'unknown' ? 'Choose a product' : `Suggested: ${e(d.productName)}`}</small></td>
+          <td><select data-bill-product="${i}"><option value="">Choose product</option>${ctx.catalog.products.filter((p) => p.active !== false).map((p) => {
+            const aliases = p.aliases?.slice(0, 2).join(' / ');
+            return `<option value="${e(p.id)}"${p.id === d.productId ? ' selected' : ''}>${e(p.name)}${aliases ? ` / ${e(aliases)}` : ''}</option>`;
+          }).join('')}</select></td>
+          <td><input type="text" maxlength="40" value="${e(d.variety ?? '')}" data-bill-variety="${i}" aria-label="Variety for ${e(d.rawName)}"></td>
           <td><input type="number" step="any" min="0" value="${d.quantity}" data-bill-qty="${i}" aria-label="Quantity for ${e(d.rawName)}"></td>
           <td><select data-bill-unit="${i}">${Object.keys(UNITS).map((u) => `<option${u === d.unit ? ' selected' : ''}>${u}</option>`).join('')}</select></td>
           <td><input type="number" step="any" min="0" value="${d.amount}" data-bill-amount="${i}" aria-label="Amount for ${e(d.rawName)}"></td>
@@ -537,8 +582,9 @@ function renderAdd(params) {
           const quantity = Number($(`[data-bill-qty="${i}"]`, billDrafts).value);
           const unit = $(`[data-bill-unit="${i}"]`, billDrafts).value;
           const amount = Number($(`[data-bill-amount="${i}"]`, billDrafts).value);
+          const variety = $(`[data-bill-variety="${i}"]`, billDrafts).value;
           const result = validatePurchase({
-            date, productId, quantity, unit, amount, shop,
+            date, productId, variety, quantity, unit, amount, shop,
             notes: 'Imported from bill OCR. Reviewed before saving.',
           }, { productExists: (id) => Boolean(product(id)), today: today() });
           if (!result.ok) { invalid = true; return; }
@@ -570,8 +616,9 @@ function renderAdd(params) {
       }
       billStatus.textContent = 'Reading bill image…';
       try {
-        const result = await window.Tesseract.recognize(file, 'eng', {
-          logger: (m) => { if (m.status === 'recognizing text') billStatus.textContent = `Reading bill… ${Math.round((m.progress ?? 0) * 100)}%`; },
+        const prepared = await prepareBillImage(file);
+        const result = await recognizeBill(prepared, (m) => {
+          if (m.status === 'recognizing text') billStatus.textContent = `Reading bill… ${Math.round((m.progress ?? 0) * 100)}%`;
         });
         const text = result?.data?.text ?? '';
         $('#billOcrText').textContent = text;

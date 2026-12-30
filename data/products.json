@@ -686,8 +686,7 @@
       "emoji": "🍐",
       "aliases": [
         "Amrood",
-        "Peru",
-        "Galapple"
+        "Peru"
       ],
       "localName": null,
       "varieties": [
@@ -834,11 +833,11 @@
     },
     {
       "id": "FRU018",
-      "name": "Gooseberry",
+      "name": "Amla",
       "category": "fruit",
       "emoji": "🟢",
       "aliases": [
-        "Amla"
+        "Gooseberry"
       ],
       "localName": null,
       "varieties": [
