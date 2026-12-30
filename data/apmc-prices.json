@@ -7,7 +7,7 @@
     "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
     "licence": "Government Open Data License - India"
   },
-  "lastSuccessfulUpdate": "2026-12-29T20:55:20.804Z",
+  "lastSuccessfulUpdate": "2026-12-30T20:22:45.565Z",
   "records": [
     {
       "productId": "FRU001",
@@ -21,9 +21,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 14000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU002",
@@ -37,9 +37,41 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 4600,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
+    },
+    {
+      "productId": "FRU002",
+      "commodity": "Banana",
+      "variety": "Nauti Bale",
+      "market": "Binny Mill (FF&V) Bengaluru APMC",
+      "grade": "Local",
+      "minPrice": 7,
+      "maxPrice": 25,
+      "modalPrice": 16,
+      "unit": "kg",
+      "originalUnit": "Rs/quintal",
+      "originalModalPrice": 1600,
+      "priceDate": "2026-12-30",
+      "source": "Agmarknet",
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
+    },
+    {
+      "productId": "FRU002",
+      "commodity": "Banana",
+      "variety": "Nendra Bale",
+      "market": "Binny Mill (FF&V) Bengaluru APMC",
+      "grade": "Local",
+      "minPrice": 10,
+      "maxPrice": 30,
+      "modalPrice": 20,
+      "unit": "kg",
+      "originalUnit": "Rs/quintal",
+      "originalModalPrice": 2000,
+      "priceDate": "2026-12-30",
+      "source": "Agmarknet",
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU002",
@@ -48,14 +80,14 @@
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
       "minPrice": 6,
-      "maxPrice": 22,
-      "modalPrice": 14,
+      "maxPrice": 20,
+      "modalPrice": 13,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 1400,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 1300,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU003",
@@ -63,15 +95,15 @@
       "variety": "Nagpuri",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Large",
-      "minPrice": 32,
-      "maxPrice": 42,
-      "modalPrice": 38,
+      "minPrice": 30,
+      "maxPrice": 40,
+      "modalPrice": 36,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 3800,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 3600,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU004",
@@ -79,15 +111,15 @@
       "variety": "Black",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 40,
-      "maxPrice": 60,
-      "modalPrice": 50,
+      "minPrice": 20,
+      "maxPrice": 30,
+      "modalPrice": 25,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 5000,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 2500,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU004",
@@ -96,14 +128,14 @@
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
       "minPrice": 30,
-      "maxPrice": 40,
-      "modalPrice": 35,
+      "maxPrice": 50,
+      "modalPrice": 40,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 3500,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 4000,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU005",
@@ -117,9 +149,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 12000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU006",
@@ -133,9 +165,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU007",
@@ -143,15 +175,15 @@
       "variety": "Water Melon",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 8,
-      "maxPrice": 12,
-      "modalPrice": 10,
+      "minPrice": 10,
+      "maxPrice": 14,
+      "modalPrice": 12,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 1000,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 1200,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU008",
@@ -165,9 +197,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1400,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU009",
@@ -181,9 +213,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU010",
@@ -197,9 +229,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2500,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU011",
@@ -213,9 +245,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "FRU012",
@@ -223,15 +255,15 @@
       "variety": "Mousambi",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Large",
-      "minPrice": 30,
-      "maxPrice": 40,
-      "modalPrice": 36,
+      "minPrice": 28,
+      "maxPrice": 38,
+      "modalPrice": 34,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 3600,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 3400,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG001",
@@ -239,15 +271,15 @@
       "variety": "Tomato",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 16,
+      "minPrice": 15,
       "maxPrice": 20,
       "modalPrice": 18,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG002",
@@ -261,9 +293,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG002",
@@ -277,41 +309,41 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG002",
       "commodity": "Onion",
       "variety": "Onion",
       "market": "Bengaluru APMC",
-      "grade": "Local",
+      "grade": "Large",
       "minPrice": 22,
       "maxPrice": 28,
       "modalPrice": 24,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2400,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG002",
       "commodity": "Onion",
       "variety": "Puna",
       "market": "Bengaluru APMC",
-      "grade": "Large",
+      "grade": "Local",
       "minPrice": 15,
       "maxPrice": 30,
       "modalPrice": 22,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2200,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG003",
@@ -325,9 +357,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2700,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG003",
@@ -341,9 +373,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2100,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG004",
@@ -351,15 +383,15 @@
       "variety": "Carrot",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 35,
+      "minPrice": 36,
       "maxPrice": 40,
       "modalPrice": 38,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG005",
@@ -367,15 +399,15 @@
       "variety": "Beans (Whole)",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 35,
+      "minPrice": 36,
       "maxPrice": 40,
       "modalPrice": 38,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG006",
@@ -389,9 +421,25 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2600,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
+    },
+    {
+      "productId": "VEG007",
+      "commodity": "Cabbage",
+      "variety": "Cabbage",
+      "market": "Binny Mill (FF&V) Bengaluru APMC",
+      "grade": "Local",
+      "minPrice": 9,
+      "maxPrice": 12,
+      "modalPrice": 11,
+      "unit": "kg",
+      "originalUnit": "Rs/quintal",
+      "originalModalPrice": 1100,
+      "priceDate": "2026-12-30",
+      "source": "Agmarknet",
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG008",
@@ -399,15 +447,15 @@
       "variety": "Cauliflower",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 25,
-      "maxPrice": 30,
-      "modalPrice": 28,
+      "minPrice": 26,
+      "maxPrice": 28,
+      "modalPrice": 27,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 2800,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 2700,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG009",
@@ -421,9 +469,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2900,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG010",
@@ -433,13 +481,13 @@
       "grade": "Local",
       "minPrice": 20,
       "maxPrice": 24,
-      "modalPrice": 22,
+      "modalPrice": 23,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 2200,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 2300,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG012",
@@ -453,9 +501,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG013",
@@ -469,25 +517,25 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1900,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG014",
       "commodity": "Ridgeguard(Tori)",
       "variety": "Ridgeguard(Tori)",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
-      "grade": "Medium",
+      "grade": "Local",
       "minPrice": 24,
       "maxPrice": 26,
       "modalPrice": 25,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2500,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG015",
@@ -501,9 +549,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1700,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG016",
@@ -511,15 +559,15 @@
       "variety": "Drumstick",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
-      "minPrice": 65,
+      "minPrice": 60,
       "maxPrice": 70,
-      "modalPrice": 68,
+      "modalPrice": 65,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 6800,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 6500,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG017",
@@ -529,13 +577,13 @@
       "grade": "Local",
       "minPrice": 25,
       "maxPrice": 30,
-      "modalPrice": 28,
+      "modalPrice": 29,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 2800,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 2900,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG018",
@@ -549,9 +597,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG019",
@@ -565,9 +613,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG020",
@@ -581,9 +629,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3700,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG020",
@@ -592,14 +640,14 @@
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
       "minPrice": 100,
-      "maxPrice": 120,
-      "modalPrice": 110,
+      "maxPrice": 130,
+      "modalPrice": 120,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 11000,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 12000,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG021",
@@ -613,9 +661,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 13000,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG025",
@@ -629,9 +677,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3800,
-      "priceDate": "2026-12-29",
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     },
     {
       "productId": "VEG026",
@@ -640,24 +688,24 @@
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Local",
       "minPrice": 30,
-      "maxPrice": 32,
-      "modalPrice": 31,
+      "maxPrice": 33,
+      "modalPrice": 32,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 3100,
-      "priceDate": "2026-12-29",
+      "originalModalPrice": 3200,
+      "priceDate": "2026-12-30",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-29T18:01:45.596Z"
+      "fetchedAt": "2026-12-30T20:22:45.565Z"
     }
   ],
   "lastRun": {
-    "fetched": 100,
-    "accepted": 40,
+    "fetched": 102,
+    "accepted": 43,
     "rejected": 0,
-    "ignored": 2,
+    "ignored": 3,
     "outsideArea": 25,
-    "unmapped": 31,
-    "latestUpdated": 0,
-    "historyAdded": 0
+    "unmapped": 29,
+    "latestUpdated": 43,
+    "historyAdded": 43
   }
 }
