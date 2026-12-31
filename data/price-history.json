@@ -842,6 +842,426 @@
       33,
       32,
       "Sweet Potato"
+    ],
+    [
+      "2026-12-31",
+      "FRU001",
+      "Apple",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      100,
+      180,
+      140,
+      "Apple"
+    ],
+    [
+      "2026-12-31",
+      "FRU002",
+      "Elakki Bale",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      10,
+      82,
+      46,
+      "Banana"
+    ],
+    [
+      "2026-12-31",
+      "FRU002",
+      "Nendra Bale",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      10,
+      30,
+      20,
+      "Banana"
+    ],
+    [
+      "2026-12-31",
+      "FRU002",
+      "Pachha Bale",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      6,
+      22,
+      14,
+      "Banana"
+    ],
+    [
+      "2026-12-31",
+      "FRU003",
+      "Nagpuri",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      32,
+      42,
+      38,
+      "Orange"
+    ],
+    [
+      "2026-12-31",
+      "FRU004",
+      "Black",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      40,
+      60,
+      50,
+      "Grapes"
+    ],
+    [
+      "2026-12-31",
+      "FRU004",
+      "Espani",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      30,
+      40,
+      35,
+      "Grapes"
+    ],
+    [
+      "2026-12-31",
+      "FRU005",
+      "Pomogranate",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      80,
+      120,
+      100,
+      "Pomegranate"
+    ],
+    [
+      "2026-12-31",
+      "FRU006",
+      "Papaya",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      8,
+      12,
+      10,
+      "Papaya"
+    ],
+    [
+      "2026-12-31",
+      "FRU007",
+      "Water Melon",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      8,
+      12,
+      10,
+      "Water Melon"
+    ],
+    [
+      "2026-12-31",
+      "FRU008",
+      "Karbhuja",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      10,
+      14,
+      12,
+      "Karbuja(Musk Melon)"
+    ],
+    [
+      "2026-12-31",
+      "FRU009",
+      "Guava",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      20,
+      40,
+      30,
+      "Guava"
+    ],
+    [
+      "2026-12-31",
+      "FRU010",
+      "Sapota",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      20,
+      40,
+      30,
+      "Chikoos(Sapota)"
+    ],
+    [
+      "2026-12-31",
+      "FRU011",
+      "Pine Apple",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      20,
+      30,
+      25,
+      "Pineapple"
+    ],
+    [
+      "2026-12-31",
+      "FRU012",
+      "Mousambi",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      30,
+      40,
+      35,
+      "Mousambi(Sweet Lime)"
+    ],
+    [
+      "2026-12-31",
+      "VEG001",
+      "Tomato",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      25,
+      28,
+      27,
+      "Tomato"
+    ],
+    [
+      "2026-12-31",
+      "VEG002",
+      "Puna",
+      "Bengaluru APMC",
+      20,
+      34,
+      26,
+      "Onion"
+    ],
+    [
+      "2026-12-31",
+      "VEG002",
+      null,
+      "Bengaluru APMC",
+      16,
+      24,
+      20,
+      "Onion"
+    ],
+    [
+      "2026-12-31",
+      "VEG002",
+      "Bangalore-Samall",
+      "Bengaluru APMC",
+      8,
+      14,
+      10,
+      "Onion"
+    ],
+    [
+      "2026-12-31",
+      "VEG002",
+      "Onion",
+      "Bengaluru APMC",
+      24,
+      32,
+      26,
+      "Onion"
+    ],
+    [
+      "2026-12-31",
+      "VEG003",
+      null,
+      "Bengaluru APMC",
+      20,
+      34,
+      26,
+      "Potato"
+    ],
+    [
+      "2026-12-31",
+      "VEG003",
+      "Potato",
+      "Bengaluru APMC",
+      16,
+      26,
+      21,
+      "Potato"
+    ],
+    [
+      "2026-12-31",
+      "VEG004",
+      "Carrot",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      38,
+      45,
+      40,
+      "Carrot"
+    ],
+    [
+      "2026-12-31",
+      "VEG005",
+      "Beans (Whole)",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      38,
+      48,
+      42,
+      "Beans"
+    ],
+    [
+      "2026-12-31",
+      "VEG006",
+      "Brinjal",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      24,
+      30,
+      28,
+      "Brinjal"
+    ],
+    [
+      "2026-12-31",
+      "VEG007",
+      "Cabbage",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      10,
+      12,
+      11,
+      "Cabbage"
+    ],
+    [
+      "2026-12-31",
+      "VEG008",
+      "Cauliflower",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      22,
+      28,
+      26,
+      "Cauliflower"
+    ],
+    [
+      "2026-12-31",
+      "VEG009",
+      "Capsicum",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      40,
+      46,
+      44,
+      "Capsicum"
+    ],
+    [
+      "2026-12-31",
+      "VEG010",
+      "Cucumbar",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      26,
+      28,
+      27,
+      "Cucumbar(Kheera)"
+    ],
+    [
+      "2026-12-31",
+      "VEG012",
+      "Bitter Gourd",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      32,
+      40,
+      36,
+      "Bitter gourd"
+    ],
+    [
+      "2026-12-31",
+      "VEG013",
+      "Bottle Gourd",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      20,
+      26,
+      24,
+      "Bottle gourd"
+    ],
+    [
+      "2026-12-31",
+      "VEG014",
+      "Ridgeguard(Tori)",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      25,
+      30,
+      28,
+      "Ridgeguard(Tori)"
+    ],
+    [
+      "2026-12-31",
+      "VEG015",
+      "Snakeguard",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      18,
+      22,
+      20,
+      "Snakeguard"
+    ],
+    [
+      "2026-12-31",
+      "VEG016",
+      "Drumstick",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      75,
+      100,
+      90,
+      "Drumstick"
+    ],
+    [
+      "2026-12-31",
+      "VEG017",
+      "Beetroot",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      28,
+      32,
+      30,
+      "Beetroot"
+    ],
+    [
+      "2026-12-31",
+      "VEG018",
+      "Raddish",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      22,
+      26,
+      24,
+      "Raddish"
+    ],
+    [
+      "2026-12-31",
+      "VEG019",
+      "Green Chilly",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      36,
+      42,
+      38,
+      "Green Chilli"
+    ],
+    [
+      "2026-12-31",
+      "VEG020",
+      "Green Ginger",
+      "Bengaluru APMC",
+      33,
+      41,
+      37,
+      "Ginger(Green)"
+    ],
+    [
+      "2026-12-31",
+      "VEG020",
+      "Green Ginger",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      110,
+      130,
+      120,
+      "Ginger(Green)"
+    ],
+    [
+      "2026-12-31",
+      "VEG021",
+      "Garlic",
+      "Bengaluru APMC",
+      80,
+      220,
+      130,
+      "Garlic"
+    ],
+    [
+      "2026-12-31",
+      "VEG025",
+      "Peas Wet",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      36,
+      40,
+      38,
+      "Peas Wet"
+    ],
+    [
+      "2026-12-31",
+      "VEG026",
+      "Sweet Potato",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      32,
+      38,
+      36,
+      "Sweet Potato"
     ]
   ]
 }
