@@ -1262,6 +1262,96 @@
       38,
       36,
       "Sweet Potato"
+    ],
+    [
+      "2027-01-01",
+      "FRU001",
+      "Apple",
+      "Binny Mill (FF&V) Bengaluru APMC",
+      110,
+      190,
+      150,
+      "Apple"
+    ],
+    [
+      "2027-01-01",
+      "VEG002",
+      "Bangalore-Samall",
+      "Bengaluru APMC",
+      8,
+      14,
+      10,
+      "Onion"
+    ],
+    [
+      "2027-01-01",
+      "VEG002",
+      null,
+      "Bengaluru APMC",
+      16,
+      24,
+      20,
+      "Onion"
+    ],
+    [
+      "2027-01-01",
+      "VEG002",
+      "Onion",
+      "Bengaluru APMC",
+      24,
+      32,
+      26,
+      "Onion"
+    ],
+    [
+      "2027-01-01",
+      "VEG002",
+      "Puna",
+      "Bengaluru APMC",
+      20,
+      34,
+      26,
+      "Onion"
+    ],
+    [
+      "2027-01-01",
+      "VEG003",
+      "Potato",
+      "Bengaluru APMC",
+      8,
+      34,
+      21,
+      "Potato"
+    ],
+    [
+      "2027-01-01",
+      "VEG003",
+      null,
+      "Bengaluru APMC",
+      18,
+      28,
+      23,
+      "Potato"
+    ],
+    [
+      "2027-01-01",
+      "VEG020",
+      "Green Ginger",
+      "Bengaluru APMC",
+      33,
+      41,
+      37,
+      "Ginger(Green)"
+    ],
+    [
+      "2027-01-01",
+      "VEG021",
+      "Garlic",
+      "Bengaluru APMC",
+      80,
+      220,
+      130,
+      "Garlic"
     ]
   ]
 }

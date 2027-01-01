@@ -7,7 +7,7 @@
     "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
     "licence": "Government Open Data License - India"
   },
-  "lastSuccessfulUpdate": "2026-12-31T20:38:34.280Z",
+  "lastSuccessfulUpdate": "2027-01-01T20:58:04.785Z",
   "records": [
     {
       "productId": "FRU001",
@@ -15,15 +15,15 @@
       "variety": "Apple",
       "market": "Binny Mill (FF&V) Bengaluru APMC",
       "grade": "Large",
-      "minPrice": 100,
-      "maxPrice": 180,
-      "modalPrice": 140,
+      "minPrice": 110,
+      "maxPrice": 190,
+      "modalPrice": 150,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 14000,
-      "priceDate": "2026-12-31",
+      "originalModalPrice": 15000,
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "FRU002",
@@ -286,16 +286,16 @@
       "commodity": "Onion",
       "variety": null,
       "market": "Bengaluru APMC",
-      "grade": "Large",
+      "grade": "Medium",
       "minPrice": 16,
       "maxPrice": 24,
       "modalPrice": 20,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2000,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG002",
@@ -309,41 +309,41 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 1000,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG002",
       "commodity": "Onion",
       "variety": "Onion",
       "market": "Bengaluru APMC",
-      "grade": "Local",
+      "grade": "Large",
       "minPrice": 24,
       "maxPrice": 32,
       "modalPrice": 26,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2600,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG002",
       "commodity": "Onion",
       "variety": "Puna",
       "market": "Bengaluru APMC",
-      "grade": "Medium",
+      "grade": "Local",
       "minPrice": 20,
       "maxPrice": 34,
       "modalPrice": 26,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2600,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG003",
@@ -351,15 +351,15 @@
       "variety": null,
       "market": "Bengaluru APMC",
       "grade": "Medium",
-      "minPrice": 20,
-      "maxPrice": 34,
-      "modalPrice": 26,
+      "minPrice": 18,
+      "maxPrice": 28,
+      "modalPrice": 23,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
-      "originalModalPrice": 2600,
-      "priceDate": "2026-12-31",
+      "originalModalPrice": 2300,
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG003",
@@ -367,15 +367,15 @@
       "variety": "Potato",
       "market": "Bengaluru APMC",
       "grade": "Medium",
-      "minPrice": 16,
-      "maxPrice": 26,
+      "minPrice": 8,
+      "maxPrice": 34,
       "modalPrice": 21,
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 2100,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG004",
@@ -629,9 +629,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 3700,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG020",
@@ -661,9 +661,9 @@
       "unit": "kg",
       "originalUnit": "Rs/quintal",
       "originalModalPrice": 13000,
-      "priceDate": "2026-12-31",
+      "priceDate": "2027-01-01",
       "source": "Agmarknet",
-      "fetchedAt": "2026-12-31T20:38:34.280Z"
+      "fetchedAt": "2027-01-01T20:58:04.785Z"
     },
     {
       "productId": "VEG025",
@@ -699,13 +699,13 @@
     }
   ],
   "lastRun": {
-    "fetched": 100,
-    "accepted": 42,
+    "fetched": 50,
+    "accepted": 9,
     "rejected": 0,
-    "ignored": 3,
-    "outsideArea": 25,
-    "unmapped": 28,
-    "latestUpdated": 42,
-    "historyAdded": 42
+    "ignored": 1,
+    "outsideArea": 23,
+    "unmapped": 15,
+    "latestUpdated": 9,
+    "historyAdded": 9
   }
 }
